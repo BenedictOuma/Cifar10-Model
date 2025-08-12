@@ -1,5 +1,6 @@
 import os
 from fastapi import FastAPI, File, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from PIL import Image
 import numpy as np
@@ -9,6 +10,15 @@ from keras.models import load_model
 
 model = load_model('Cifar_Model.keras')
 app = FastAPI()
+
+# Allow requests from any origin (for development)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 class_names = ['airplane', 'automobile', 'bird', 'cat', 'deer', 
                'dog', 'frog', 'horse', 'ship', 'truck']
@@ -26,8 +36,8 @@ async def predict(file: UploadFile = File(...)):
    image_array = preprocess_image(content)
    predictions = model.predict(image_array)
    predicted_class = class_names[np.argmax(predictions[0])]
-   return JSONResponse(content={"class": predicted_class})
+   return JSONResponse(content={"Class": predicted_class})
 
 @app.get("/")
 async def root():
-    return {"message": "Welcome to the CIFAR-10 image classification API. Upload an image to get predictions at /predict/."}
+    return {"Message": "Welcome to the CIFAR-10 image classification API. Upload an image to get predictions at /predict/."}

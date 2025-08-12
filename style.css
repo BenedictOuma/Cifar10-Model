@@ -1,0 +1,9 @@
+body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; padding: 0; }
+.container { max-width: 400px; margin: 60px auto; background: #fff; padding: 32px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);}
+h2 { text-align: center; color: #333; }
+input[type="file"] { display: block; margin: 20px auto; }
+button { background: #007bff; color: #fff; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; width: 100%; }
+button:disabled { background: #aaa; }
+.result { margin-top: 24px; text-align: center; font-size: 1.2em; color: #222; }
+.loader { display: none; margin: 20px auto; border: 4px solid #f3f3f3; border-top: 4px solid #007bff; border-radius: 50%; width: 32px; height: 32px; animation: spin 1s linear infinite;}
+@keyframes spin { 100% { transform: rotate(360deg); } }
